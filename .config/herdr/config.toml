@@ -41,4 +41,4 @@ previous_agent = "ctrl+alt+p"
 remove_worktree = "prefix+alt+d"
 
 [theme]
-name = "vesper"
+name = "terminal"  # follows the terminal (Ghostty) palette

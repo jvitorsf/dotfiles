@@ -7,7 +7,8 @@ to `~/.config/herdr/config.toml`, and so on.
 There are two sets:
 
 - **macOS terminal** (current): Ghostty, Herdr, iTerm2, Starship, lazygit and
-  delta, all using the **Vesper** theme.
+  delta. Ghostty uses the **Elemental** theme and Herdr follows its colors;
+  iTerm2 and lazygit use **Vesper**.
 - **Linux** (legacy): zsh with Powerlevel10k, Terminator and Vim.
 
 ## Contents
@@ -16,7 +17,7 @@ There are two sets:
 |---|---|---|
 | `.config/ghostty/config` | `~/.config/ghostty/config` | Ghostty: theme, font, transparency and quick terminal |
 | `.config/ghostty/shaders/*.glsl` | `~/.config/ghostty/shaders/` | CRT monitor effect (optional) |
-| `.config/herdr/config.toml` | `~/.config/herdr/config.toml` | Herdr: Vim-style keybindings and theme |
+| `.config/herdr/config.toml` | `~/.config/herdr/config.toml` | Herdr: Vim-style keybindings; theme follows the terminal |
 | `Library/Application Support/iTerm2/DynamicProfiles/vesper.json` | same path under `~` | iTerm2 "Guake (Vesper)" profile |
 | `Library/Application Support/lazygit/config.yml` | same path under `~` | lazygit: Vesper colors and delta diffs |
 | `.config/zsh/terminal-visual.zsh` | `~/.config/zsh/terminal-visual.zsh` | Starship, zoxide, `ls` with icons and zsh plugins |
@@ -79,8 +80,11 @@ git config --global include.path ~/.gitconfig.delta
 
 ### Ghostty
 
-- **Theme:** `Vesper`, bundled with Ghostty. List others with
-  `ghostty +list-themes`.
+- **Theme:** `Elemental`, bundled with Ghostty. Preview the others with
+  `ghostty +list-themes --color=dark` (the `=` is required; with a space the
+  command exits silently). The `ghostty` binary is not on `PATH` by default:
+  add `export PATH="/Applications/Ghostty.app/Contents/MacOS:$PATH"` to
+  `~/.zshrc`.
 - **Font:** JetBrains Mono Nerd Font, Medium weight, size 14, with
   `font-thicken`.
 - **Quick terminal (Guake style):** ``ctrl+` `` shows and hides the terminal
@@ -120,6 +124,8 @@ The prefix is `ctrl+space`. First turn off the macOS shortcut that uses
 | Close workspace **and delete the worktree** | `prefix` `alt+d` |
 
 - Reload the config without stopping anything: `herdr server reload-config`.
+- The theme is `terminal`: Herdr uses Ghostty's colors, so changing the
+  Ghostty theme changes Herdr too.
 - `alt+d` only works in a worktree workspace, asks for confirmation and never
   deletes the branch.
 - Closing the terminal doesn't stop Herdr: run `herdr` again and everything
